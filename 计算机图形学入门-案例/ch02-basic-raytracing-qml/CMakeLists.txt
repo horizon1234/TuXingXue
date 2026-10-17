@@ -12,7 +12,12 @@ set(CMAKE_AUTOMOC ON)
 find_package(Qt6 6.5 REQUIRED COMPONENTS Quick QuickControls2 Quick3D)
 
 qt_standard_project_setup(REQUIRES 6.5)
-qt_policy(SET QTP0004 NEW)
+
+# QTP0004 只存在于较新的 Qt（6.9 验证可用）。QT_KNOWN_POLICY 守卫让本文件
+# 在 Qt 6.5 上也能配置：策略存在则启用，不存在则跳过，行为与旧版一致。
+if(QT_KNOWN_POLICY_QTP0004)
+    qt_policy(SET QTP0004 NEW)
+endif()
 
 # 主程序包含 QML 后端、CPU 光线追踪算法和 image provider。
 qt_add_executable(ch02_raytracing

@@ -18,12 +18,42 @@ Path to the CMake executable supplied by Qt or another compatible installation.
 Path to the Ninja executable.
 #>
 param(
-    [string]$QtPrefix = "D:\Qt\6.9.3\mingw_64",
-    [string]$CMake = "D:\Qt\Tools\CMake_64\bin\cmake.exe",
-    [string]$Ninja = "D:\Qt\Tools\Ninja\ninja.exe"
+    # Empty values trigger auto-detection below so the same script works on
+    # machines whose Qt lives on a different drive without extra arguments.
+    [string]$QtPrefix = "",
+    [string]$CMake = "",
+    [string]$Ninja = ""
 )
 
 $ErrorActionPreference = "Stop"
+
+# Pick the first candidate that exists for each tool. The D:\ entries keep the
+# original authoring machine working; the C:\ entries cover machines where Qt
+# is installed on the system drive. An explicit parameter always wins.
+if (-not $QtPrefix) {
+    $QtPrefix = @("D:\Qt\6.9.3\mingw_64", "C:\Qt\6.5.3\mingw_64") |
+        Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
+}
+if (-not $CMake) {
+    $CMake = @("D:\Qt\Tools\CMake_64\bin\cmake.exe", "C:\Qt\Tools\CMake_64\bin\cmake.exe") |
+        Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
+}
+if (-not $Ninja) {
+    $Ninja = @("D:\Qt\Tools\Ninja\ninja.exe", "C:\Qt\Tools\Ninja\ninja.exe") |
+        Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
+}
+
+# CMake needs a C++ compiler on PATH when configuring a fresh checkout with no
+# cached compiler path. Prefer the MinGW build that matches the selected Qt kit.
+$mingwBin = @(
+    (Join-Path (Split-Path (Split-Path $QtPrefix -Parent) -Parent) "Tools\mingw1120_64\bin"),
+    "D:\Qt\Tools\mingw1120_64\bin",
+    "C:\Qt\Tools\mingw1120_64\bin"
+) | Where-Object { Test-Path -LiteralPath (Join-Path $_ "g++.exe") } | Select-Object -First 1
+if ($mingwBin -and -not ($env:PATH.Contains($mingwBin))) {
+    $env:PATH = "$mingwBin;$env:PATH"
+    Write-Host "Toolchain on PATH: $mingwBin"
+}
 $projectRoot = (Resolve-Path -LiteralPath $PSScriptRoot).Path
 $buildDrive = "R:"
 
@@ -34,8 +64,8 @@ if (Test-Path -LiteralPath ($buildDrive + "\")) {
 
 # Validate every prerequisite before changing the process environment.
 foreach ($requiredPath in @($QtPrefix, $CMake, $Ninja)) {
-    if (-not (Test-Path -LiteralPath $requiredPath)) {
-        throw "Required Qt build path was not found: $requiredPath"
+    if ([string]::IsNullOrEmpty($requiredPath) -or -not (Test-Path -LiteralPath $requiredPath)) {
+        throw "Required Qt build path was not found: '$requiredPath'. Pass QtPrefix/CMake/Ninja parameters explicitly."
     }
 }
 
