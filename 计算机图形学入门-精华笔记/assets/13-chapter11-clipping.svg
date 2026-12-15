@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="490" viewBox="0 0 1200 490" role="img" aria-labelledby="title desc">
+  <title id="title">单平面对三角形裁剪的四种情况</title>
+  <desc id="desc">蓝色半空间为保留区域。原三角形的内部顶点数量依次为零、一、二、三，对应输出零个、一个、两个和一个三角形。新交点沿原边插值属性。</desc>
+  <rect width="1200" height="490" fill="#f8fafc"/>
+  <g font-family="Microsoft YaHei, sans-serif" fill="#0f172a">
+    <text x="600" y="43" text-anchor="middle" font-size="26" font-weight="700">裁剪保留三角形与内部半空间的交集</text>
+    <g fill="white" stroke="#e2e8f0"><rect x="25" y="75" width="270" height="295" rx="12"/><rect x="318" y="75" width="270" height="295" rx="12"/><rect x="611" y="75" width="270" height="295" rx="12"/><rect x="904" y="75" width="270" height="295" rx="12"/></g>
+    <g fill="#eff6ff"><rect x="155" y="125" width="125" height="185"/><rect x="448" y="125" width="125" height="185"/><rect x="741" y="125" width="125" height="185"/><rect x="1034" y="125" width="125" height="185"/></g>
+    <g stroke="#2563eb" stroke-width="2" stroke-dasharray="5 4"><path d="M155 125V310"/><path d="M448 125V310"/><path d="M741 125V310"/><path d="M1034 125V310"/></g>
+    <g fill="#fee2e2" stroke="#ef4444" stroke-width="2"><polygon points="60,285 130,285 95,155"/><polygon points="365,160 365,285 535,222"/><polygon points="650,222 825,150 825,292"/></g>
+    <polygon points="448,191 448,254 535,222" fill="#5eead4" stroke="#0d9488" stroke-width="3"/>
+    <polygon points="741,185 825,150 825,292 741,258" fill="#5eead4" stroke="#0d9488" stroke-width="3"/>
+    <path d="M741 185L825 292" stroke="#0d9488" stroke-width="2"/>
+    <polygon points="1060,285 1144,285 1102,150" fill="#5eead4" stroke="#0d9488" stroke-width="3"/>
+    <g fill="#f59e0b" stroke="white" stroke-width="2"><circle cx="448" cy="191" r="5"/><circle cx="448" cy="254" r="5"/><circle cx="741" cy="185" r="5"/><circle cx="741" cy="258" r="5"/></g>
+    <g text-anchor="middle" font-size="20" font-weight="700"><text x="160" y="110">0 个内部顶点</text><text x="453" y="110">1 个内部顶点</text><text x="746" y="110">2 个内部顶点</text><text x="1039" y="110">3 个内部顶点</text></g>
+    <g text-anchor="middle" font-size="20" fill="#475569"><text x="160" y="345">输出：空</text><text x="453" y="345">输出：1 个三角形</text><text x="746" y="345">输出：2 个三角形</text><text x="1039" y="345">输出：原三角形</text></g>
+    <text x="600" y="416" text-anchor="middle" font-size="22" font-weight="700" fill="#1d4ed8">s(P)=n·P+D；保留 s≥0 的一侧（图中浅蓝区域）</text>
+    <text x="600" y="460" text-anchor="middle" font-size="21">交点 t=sA/(sA-sB)，I=A+t(B-A)；位置、UV 和法线使用同一个 t</text>
+  </g>
+</svg>

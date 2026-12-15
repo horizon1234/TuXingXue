@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="470" viewBox="0 0 1200 470" role="img" aria-labelledby="title desc">
+  <title id="title">直线的主轴选择与线性插值</title>
+  <desc id="desc">较平的线沿整数 X 插值 Y，较陡的线沿整数 Y 插值 X；通用插值表以 i 减起点为数组下标。蓝色方块是取整后的像素中心样本。</desc>
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#dbe3ee" stroke-width="1"/></pattern>
+  </defs>
+  <rect width="1200" height="470" fill="#f8fafc"/>
+  <g font-family="Microsoft YaHei, sans-serif" fill="#0f172a">
+    <rect x="20" y="20" width="370" height="398" rx="14" fill="white" stroke="#e2e8f0"/>
+    <rect x="410" y="20" width="370" height="398" rx="14" fill="white" stroke="#e2e8f0"/>
+    <rect x="800" y="20" width="380" height="398" rx="14" fill="white" stroke="#e2e8f0"/>
+    <text x="205" y="57" text-anchor="middle" font-size="23" font-weight="700">较平：沿 X 走整数步</text>
+    <text x="595" y="57" text-anchor="middle" font-size="23" font-weight="700">较陡：沿 Y 走整数步</text>
+    <text x="990" y="57" text-anchor="middle" font-size="23" font-weight="700">同一个 Interpolate</text>
+    <g transform="translate(90,90)">
+      <rect width="240" height="240" fill="url(#grid)"/>
+      <path d="M0 0V240H260" fill="none" stroke="#94a3b8" stroke-width="2"/>
+      <path d="M0 240L240 120" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4"/>
+      <g fill="#2563eb">
+        <rect x="-8" y="232" width="16" height="16"/><rect x="32" y="192" width="16" height="16"/>
+        <rect x="72" y="192" width="16" height="16"/><rect x="112" y="152" width="16" height="16"/>
+        <rect x="152" y="152" width="16" height="16"/><rect x="192" y="112" width="16" height="16"/>
+        <rect x="232" y="112" width="16" height="16"/>
+      </g>
+    </g>
+    <text x="57" y="363" font-size="17">P0(0,0)</text><text x="239" y="184" font-size="17">P1(6,3)</text>
+    <text x="205" y="397" text-anchor="middle" font-size="19" fill="#2563eb">遍历 X，计算 Y = X / 2</text>
+    <g transform="translate(485,90)">
+      <rect width="240" height="240" fill="url(#grid)"/>
+      <path d="M0 0V240H260" fill="none" stroke="#94a3b8" stroke-width="2"/>
+      <path d="M0 240L120 0" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4"/>
+      <g fill="#0d9488">
+        <rect x="-8" y="232" width="16" height="16"/><rect x="32" y="192" width="16" height="16"/>
+        <rect x="32" y="152" width="16" height="16"/><rect x="72" y="112" width="16" height="16"/>
+        <rect x="72" y="72" width="16" height="16"/><rect x="112" y="32" width="16" height="16"/>
+        <rect x="112" y="-8" width="16" height="16"/>
+      </g>
+    </g>
+    <text x="451" y="363" font-size="17">P0(0,0)</text><text x="620" y="100" font-size="17">P1(3,6)</text>
+    <text x="595" y="397" text-anchor="middle" font-size="19" fill="#0d9488">遍历 Y，计算 X = Y / 2</text>
+    <text x="825" y="98" font-size="17" fill="#64748b">例：Interpolate(-2, 1, 2, 3)</text>
+    <rect x="825" y="119" width="330" height="42" rx="6" fill="#eff6ff"/>
+    <text x="850" y="147" font-size="18" font-weight="700">坐标 i</text><text x="965" y="147" font-size="18" font-weight="700">值 d</text><text x="1064" y="147" font-size="18" font-weight="700">下标</text>
+    <g font-family="Consolas, monospace" font-size="21" fill="#334155">
+      <text x="867" y="192">-2</text><text x="976" y="192">1.0</text><text x="1080" y="192">0</text>
+      <text x="867" y="229">-1</text><text x="976" y="229">1.5</text><text x="1080" y="229">1</text>
+      <text x="879" y="266">0</text><text x="976" y="266">2.0</text><text x="1080" y="266">2</text>
+      <text x="879" y="303">1</text><text x="976" y="303">2.5</text><text x="1080" y="303">3</text>
+      <text x="879" y="340">2</text><text x="976" y="340">3.0</text><text x="1080" y="340">4</text>
+    </g>
+    <text x="990" y="391" text-anchor="middle" font-size="19" fill="#2563eb">values[i - i0] 对应 d(i)</text>
+    <text x="600" y="452" text-anchor="middle" font-size="21" font-weight="700">主轴使用整数步；因变量保留浮点数，写入像素时才取整</text>
+  </g>
+</svg>

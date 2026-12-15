@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="308" viewBox="0 0 880 308">
+  <title>同一帧的两张中间图和水面合成</title>
+  <rect width="880" height="308" rx="16" fill="#f1f6fb"/>
+  <g font-family="Microsoft YaHei UI, sans-serif" font-size="16" fill="#182c4c">
+    <text x="28" y="38" font-size="19" font-weight="bold">双通道　从两张中间图合成一片水面</text>
+    <rect x="26" y="61" width="269" height="223" rx="9" fill="#b9e8ff"/>
+    <path d="M26 165H295V276Q295 284 287 284H34Q26 284 26 276Z" fill="#60cbd3"/>
+    <path d="M26 165H295 M26 246H295" stroke="#08797b" stroke-width="3"/>
+    <circle cx="102" cy="135" r="30" fill="#ed7132"/>
+    <circle cx="102" cy="195" r="30" fill="none" stroke="#ab4e21" stroke-dasharray="5,3" stroke-width="2"/>
+    <path d="M102 133V197" stroke="#944117" stroke-width="2" stroke-dasharray="3,2"/>
+    <text x="146" y="100">水上物体</text>
+    <text x="146" y="154">水面 y = 0</text>
+    <text x="146" y="206">镜像位置</text>
+    <text x="146" y="270">池底 y = −h</text>
+    <rect x="351" y="65" width="212" height="79" rx="10" fill="#ffe1cd"/>
+    <rect x="351" y="194" width="212" height="79" rx="10" fill="#bdebe9"/>
+    <rect x="645" y="106" width="210" height="128" rx="10" fill="#13294a"/>
+    <path d="M298 105H344 M298 245H344 M563 104H599V151H639 M563 234H599V187H639"
+          stroke="#3e5977" stroke-width="2" fill="none"/>
+    <path d="M345 105l-10 -6v12Z M345 245l-10 -6v12Z M640 151l-10 -6v12Z M640 187l-10 -6v12Z" fill="#3e5977"/>
+    <g text-anchor="middle">
+      <text x="457" y="96" font-weight="bold">反射图 R</text>
+      <text x="457" y="122">绘制倒置的水上场景</text>
+      <text x="457" y="225" font-weight="bold">透射图 T</text>
+      <text x="457" y="251">沿原视线绘制池底</text>
+      <text x="749" y="137" fill="#b4daf8">水面片段</text>
+      <text x="749" y="173" fill="white" font-weight="bold">F × R + (1 − F) × T</text>
+      <text x="749" y="205" fill="#b4daf8">F 由视线与法线决定</text>
+    </g>
+  </g>
+</svg>

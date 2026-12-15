@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 820 344" width="820" height="344" role="img" aria-labelledby="title desc">
+  <title id="title">同一点按两种顺序变换</title>
+  <desc id="desc">P 为 (1, 0)。先旋转九十度再右移两格，终点是 (2, 1)。先右移再旋转，终点是 (0, 3)。</desc>
+  <defs>
+    <g id="axes">
+      <path d="M110 80V254 M164 80V254 M218 80V254 M272 80V254 M38 92H308 M38 146H308 M38 200H308"
+            stroke="#dbe5ed" fill="none"/>
+      <path d="M38 254H313 M56 267V68" stroke="#617388" fill="none" stroke-width="1.5"/>
+      <text x="39" y="272">O</text>
+      <text x="319" y="259">x</text>
+      <text x="51" y="59">y</text>
+      <text x="80" y="276">P(1, 0)</text>
+    </g>
+  </defs>
+  <rect width="820" height="344" rx="16" fill="#f4f8fb"/>
+  <path d="M410 18V326" stroke="#c7d3df"/>
+  <g font-family="Microsoft YaHei, sans-serif" fill="#203a50" font-size="15">
+    <g transform="translate(33 0)">
+      <text x="22" y="33" font-size="19" font-weight="bold">T R p　先旋转，再平移</text>
+      <use xlink:href="#axes"/>
+      <path d="M110 254 A54 54 0 0 0 56 200 M57 200H164" stroke="#1e7785"
+            stroke-width="3" fill="none"/>
+      <path d="M89 211L104 217L94 226Z M155 200L142 194V206Z" fill="#1e7785"/>
+      <circle cx="110" cy="254" r="5" fill="#526684"/>
+      <circle cx="164" cy="200" r="6" fill="#cc5e20"/>
+      <text x="64" y="184">(0, 1)</text>
+      <text x="175" y="191" fill="#a64810">(2, 1)</text>
+      <text x="22" y="315">先绕原点画圆弧，再向右走两格。</text>
+    </g>
+    <g transform="translate(443 0)">
+      <text x="22" y="33" font-size="19" font-weight="bold">R T p　先平移，再旋转</text>
+      <use xlink:href="#axes"/>
+      <path d="M110 254H218 M218 253 A162 162 0 0 0 56 92" stroke="#1e7785"
+            stroke-width="3" fill="none"/>
+      <path d="M179 254L166 248V260Z M153 124L169 127L161 138Z" fill="#1e7785"/>
+      <circle cx="110" cy="254" r="5" fill="#526684"/>
+      <circle cx="56" cy="92" r="6" fill="#cc5e20"/>
+      <text x="193" y="276">(3, 0)</text>
+      <text x="67" y="79" fill="#a64810">(0, 3)</text>
+      <text x="22" y="315">平移拉长半径，圆弧的终点随之改变。</text>
+    </g>
+  </g>
+</svg>

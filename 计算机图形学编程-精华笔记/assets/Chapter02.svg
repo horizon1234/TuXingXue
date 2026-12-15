@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 240" width="900" height="240">
+  <title>点的光栅化与片段着色</title>
+  <rect width="900" height="240" rx="14" fill="#101c30"/>
+  <g font-family="Microsoft YaHei UI, sans-serif" font-size="18" text-anchor="middle" fill="#f0f6ff">
+    <text x="160" y="38">顶点着色器</text>
+    <text x="448" y="38">光栅化</text>
+    <text x="736" y="38">片段着色器</text>
+    <path d="M96 112H224 M160 56V168" stroke="#7a94b8" stroke-width="2"/>
+    <circle cx="160" cy="112" r="7" fill="#ffac66"/>
+    <path d="M254 112H335L327 105M335 112L327 119 M542 112H623L615 105M623 112L615 119"
+          fill="none" stroke="#afc9ed" stroke-width="2"/>
+    <rect x="400" y="64" width="96" height="96" fill="#749be6"/>
+    <rect x="688" y="64" width="96" height="96" fill="#ffac66"/>
+    <path d="M712 64V160 M744 64V160 M776 64V160" stroke-width="16" stroke="#53dfcb"/>
+    <g fill="none" stroke="#45638c">
+      <path d="M400 64h96v96h-96Z M688 64h96v96h-96Z"/>
+      <path d="M416 64V160 M432 64V160 M448 64V160 M464 64V160 M480 64V160
+               M400 80H496 M400 96H496 M400 112H496 M400 128H496 M400 144H496"/>
+      <path d="M704 64V160 M720 64V160 M736 64V160 M752 64V160 M768 64V160
+               M688 80H784 M688 96H784 M688 112H784 M688 128H784 M688 144H784"/>
+    </g>
+    <g font-size="16" fill="#ceddf1">
+      <text x="160" y="207">1 个点，指定边长 6 px</text>
+      <text x="448" y="207">覆盖 6 × 6 个像素中心</text>
+      <text x="736" y="207">每列交替着色，条宽 1 px</text>
+    </g>
+  </g>
+</svg>

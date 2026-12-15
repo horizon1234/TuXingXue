@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="330" viewBox="0 0 900 330">
+ <title>二次曲线在 t 等于二分之一时的两轮插值</title>
+ <rect width="900" height="330" rx="12" fill="#101c30"/>
+ <g font-family="Microsoft YaHei UI,sans-serif" font-size="17" fill="#e5efff">
+  <text x="30" y="36" font-weight="bold" font-size="20">两轮取中点 · t = 0.5</text>
+  <path d="M64 275 L237 69 L410 275" fill="none" stroke="#92aaca" stroke-width="2.5"/>
+  <path d="M64 275 Q237 69 410 275" fill="none" stroke="#34dfde" stroke-width="5"/>
+  <path d="M150.5 172H323.5" stroke="#ffb949" stroke-width="4"/>
+  <g fill="#92aaca"><circle cx="64" cy="275" r="6"/><circle cx="237" cy="69" r="6"/><circle cx="410" cy="275" r="6"/></g>
+  <g fill="#ffb949"><circle cx="150.5" cy="172" r="7"/><circle cx="323.5" cy="172" r="7"/>
+   <text x="131" y="158">Q</text><text x="329" y="158">R</text>
+  </g>
+  <circle cx="237" cy="172" r="8" fill="white"/><text x="216" y="205">P(½)</text>
+  <text x="258" y="74">B(0, 2)</text><text x="23" y="307">A(−2, −1)</text><text x="364" y="307">C(2, −1)</text>
+  <path d="M465 40V292" stroke="#425679"/>
+  <text x="505" y="80" fill="#ffb949">第一轮 · 三个点变两个</text>
+  <text x="505" y="114">Q = (A + B) / 2 = (−1, 0.5)</text>
+  <text x="505" y="149">R = (B + C) / 2 = (1, 0.5)</text>
+  <text x="505" y="203" fill="#34dfde">第二轮 · 两个点变一个</text>
+  <text x="505" y="238">P = (Q + R) / 2 = (0, 0.5)</text>
+  <text x="505" y="274">P = ¼ A + ½ B + ¼ C</text>
+ </g>
+</svg>

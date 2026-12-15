@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="490" viewBox="0 0 1200 490" role="img" aria-labelledby="title desc">
+  <title id="title">倒数深度测试与背面剔除的分工</title>
+  <desc id="desc">左侧表示同一像素有近红面和远蓝面候选。中间比较两种绘制顺序，都保留倒数深度更大的红面。右侧展示几何法线与朝向相机向量点积为正时保留三角形。</desc>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#64748b"/></marker></defs>
+  <rect width="1200" height="490" fill="#f8fafc"/>
+  <g font-family="Microsoft YaHei, sans-serif" fill="#0f172a">
+    <text x="600" y="43" text-anchor="middle" font-size="26" font-weight="700">深度测试解决遮挡；背面剔除减少朝向相反的三角形</text>
+    <g fill="white" stroke="#e2e8f0"><rect x="25" y="75" width="365" height="320" rx="12"/><rect x="418" y="75" width="365" height="320" rx="12"/><rect x="811" y="75" width="364" height="320" rx="12"/></g>
+    <text x="49" y="114" font-size="21" font-weight="700" fill="#0d9488">同一像素的两个候选</text>
+    <polygon points="180,270 340,270 260,160" fill="#93c5fd" stroke="#2563eb" stroke-width="2"/>
+    <polygon points="90,310 275,310 185,180" fill="#fca5a5" stroke="#dc2626" stroke-width="2"/>
+    <circle cx="220" cy="255" r="9" fill="white" stroke="#0f172a" stroke-width="2"/>
+    <text x="49" y="352" font-size="19" fill="#dc2626">近面 z=2，q=0.5</text><text x="49" y="380" font-size="19" fill="#2563eb">远面 z=5，q=0.2</text>
+    <text x="442" y="114" font-size="21" font-weight="700" fill="#2563eb">比较 q=1/z，保留更大值</text>
+    <text x="442" y="166" font-size="20">红先画：0 → 0.5</text><text x="442" y="201" font-size="19" fill="#475569">蓝的 0.2 被拒绝</text>
+    <text x="442" y="254" font-size="20">蓝先画：0 → 0.2</text><text x="442" y="289" font-size="19" fill="#475569">红的 0.5 替换蓝</text>
+    <rect x="440" y="317" width="321" height="53" rx="8" fill="#fef2f2"/><text x="600" y="351" text-anchor="middle" font-size="21" font-weight="700" fill="#dc2626">最终都为近面红色</text>
+    <text x="835" y="114" font-size="21" font-weight="700" fill="#7c3aed">朝向判断使用几何法线</text>
+    <polygon points="860,290 1100,290 980,220" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+    <path d="M980 260V153M980 260L1080 166" stroke="#64748b" stroke-width="3" marker-end="url(#arrow)"/>
+    <text x="952" y="147" font-size="19">N</text><text x="1088" y="174" font-size="19">V</text>
+    <text x="835" y="336" font-size="20">N=(B-A)×(C-A)</text><text x="835" y="372" font-size="20">N·V&gt;0：朝向相机</text>
+    <text x="600" y="446" text-anchor="middle" font-size="22" font-weight="700">q 在透视屏幕上可线性插值；z 本身通常不可以</text>
+    <text x="600" y="478" text-anchor="middle" font-size="18" fill="#475569">背面剔除不能替代深度测试；薄表面、开放模型和内部视角需单独考虑。</text>
+  </g>
+</svg>

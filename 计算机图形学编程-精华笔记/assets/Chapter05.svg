@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="384" viewBox="0 0 960 384">
+  <title>四棱锥侧面取样区域与缩小过滤</title>
+  <desc>侧面的三个 UV 顶点限定了一个等腰三角形的取样区。棋盘纹理的每一级都把两边尺寸减半，三线性过滤混合两级采样的颜色。</desc>
+  <rect width="960" height="384" rx="16" fill="#101c30"/>
+  <path d="M455 32V352" stroke="#334866"/>
+  <g font-family="Microsoft YaHei UI,Microsoft YaHei,sans-serif" fill="#eff5ff" font-size="16">
+    <g font-size="21" font-weight="bold">
+      <text x="32" y="44">侧面覆盖的 UV 区域</text>
+      <text x="485" y="44">三线性过滤的一次取样</text>
+    </g>
+
+    <!-- 每个三角形侧面只用到亮色三角形中的纹元。 -->
+    <rect x="119" y="92" width="208" height="208" fill="#343e75"/>
+    <circle cx="207" cy="157" r="22" fill="#ffd083"/>
+    <path d="M119 228L164 182L191 212L255 145L327 209V300H119Z" fill="#3cb6b2"/>
+    <path d="M119 228L164 182L191 212L224 177L201 220L180 248L119 252Z" fill="#2b87a8"/>
+    <path d="M119 248H327V300H119Z" fill="#65d9d1"/>
+    <path d="M119 276L155 267L188 284L248 287L293 261L327 275V300H119Z" fill="#24668b"/>
+    <path d="M119 300V92H223ZM327 300V92H223Z" fill="#101c30" fill-opacity=".68"/>
+    <path d="M119 92H327V300H119Z" stroke="#7693c1" fill="none"/>
+    <path d="M119 300L223 92L327 300Z" stroke="#ffdc94" stroke-width="2.2" fill="none"/>
+    <g fill="#ffdc94">
+      <circle cx="119" cy="300" r="5"/>
+      <circle cx="223" cy="92" r="5"/>
+      <circle cx="327" cy="300" r="5"/>
+      <text x="223" y="77" text-anchor="middle">C (0.5, 1)</text>
+      <text x="39" y="303">A (0, 0)</text>
+      <text x="340" y="303">B (1, 0)</text>
+    </g>
+    <text x="223" y="350" text-anchor="middle">三个 UV 点围出的面积是整张图的一半</text>
+
+    <!-- 用成比例的方块表示分辨率，色块面积逐级变为四分之一。 -->
+    <g fill="#245273">
+      <path d="M489 91H649V251H489Z"/>
+      <path d="M701 171H781V251H701Z"/>
+      <path d="M840 211H880V251H840Z"/>
+    </g>
+    <g fill="#65d9d1">
+      <path d="M489 91h40v40h-40z M569 91h40v40h-40z M529 131h40v40h-40z M609 131h40v40h-40z
+               M489 171h40v40h-40z M569 171h40v40h-40z M529 211h40v40h-40z M609 211h40v40h-40z"/>
+      <path d="M701 171h20v20h-20z M741 171h20v20h-20z M721 191h20v20h-20z M761 191h20v20h-20z
+               M701 211h20v20h-20z M741 211h20v20h-20z M721 231h20v20h-20z M761 231h20v20h-20z"/>
+      <path d="M840 211h10v10h-10z M860 211h10v10h-10z M850 221h10v10h-10z M870 221h10v10h-10z
+               M840 231h10v10h-10z M860 231h10v10h-10z M850 241h10v10h-10z M870 241h10v10h-10z"/>
+    </g>
+    <g fill="#ffdc94" text-anchor="middle">
+      <text x="569" y="280">512 × 512</text>
+      <text x="741" y="280">256 × 256</text>
+      <text x="860" y="280">128 × 128</text>
+    </g>
+    <g stroke="#a6caff" stroke-width="2" fill="none">
+      <path d="M656 221H693L685 215M693 221L685 227"/>
+      <path d="M790 231H831L823 225M831 231L823 237"/>
+      <path d="M741 160V149M741 126V119H860V126M860 149V201"/>
+    </g>
+    <text x="800" y="95" text-anchor="middle" fill="#ffdc94">LOD = 1.25</text>
+    <text x="741" y="146" text-anchor="middle">75%</text>
+    <text x="860" y="146" text-anchor="middle">25%</text>
+    <text x="700" y="350" text-anchor="middle">先在各级内部双线性采样，再按比例混合两次结果</text>
+  </g>
+</svg>

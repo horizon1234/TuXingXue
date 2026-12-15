@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="42" height="44" viewBox="0 0 42 44">
+  <!-- 从同一顶点出发的三个菱形，对应三个坐标平面。 -->
+  <path d="M21 1 40 11 21 21 2 11Z" fill="#a1caff"/>
+  <path d="M2 13 20 23V43L2 33Z" fill="#5986ff"/>
+  <path d="M40 13 22 23V43L40 33Z" fill="#3260eb"/>
+  <path d="M21 13 29 17 21 21 13 17Z" fill="#eaf6ff"/>
+</svg>

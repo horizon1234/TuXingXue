@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="510" viewBox="0 0 1200 510" role="img" aria-labelledby="title desc">
+  <title id="title">模型、世界、相机与画布之间的变换</title>
+  <desc id="desc">上方依次展示模型空间到世界空间、相机空间和画布。下方对比先旋转再平移与先平移再旋转的数值结果，并提示列向量矩阵从右向左作用。</desc>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#64748b"/></marker></defs>
+  <rect width="1200" height="510" fill="#f8fafc"/>
+  <g font-family="Microsoft YaHei, sans-serif" fill="#0f172a">
+    <text x="600" y="43" text-anchor="middle" font-size="26" font-weight="700">同一个几何点，依次换到不同的坐标系中表示</text>
+    <g stroke="#e2e8f0" fill="white">
+      <rect x="25" y="85" width="250" height="160" rx="13"/><rect x="325" y="85" width="250" height="160" rx="13"/>
+      <rect x="625" y="85" width="250" height="160" rx="13"/><rect x="925" y="85" width="250" height="160" rx="13"/>
+    </g>
+    <g text-anchor="middle">
+      <text x="150" y="123" font-size="22" font-weight="700" fill="#0d9488">模型空间</text>
+      <text x="150" y="165" font-size="20">物体自己的局部形状</text><text x="150" y="207" font-size="20">Pmodel</text>
+      <text x="450" y="123" font-size="22" font-weight="700" fill="#2563eb">世界空间</text>
+      <text x="450" y="165" font-size="20">所有实例共用场景</text><text x="450" y="207" font-size="20">T R S Pmodel</text>
+      <text x="750" y="123" font-size="22" font-weight="700" fill="#7c3aed">相机空间</text>
+      <text x="750" y="165" font-size="20">相机在原点，+Z向前</text><text x="750" y="207" font-size="20">Rc⁻¹(Pworld-C)</text>
+      <text x="1050" y="123" font-size="22" font-weight="700" fill="#b45309">二维画布</text>
+      <text x="1050" y="165" font-size="20">视口坐标转图像像素</text><text x="1050" y="207" font-size="20">先裁剪，再透视除法</text>
+    </g>
+    <path d="M281 164H317M581 164H617M881 164H917" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)"/>
+    <rect x="25" y="280" width="550" height="155" rx="12" fill="#ecfdf5" stroke="#a7f3d0"/>
+    <rect x="625" y="280" width="550" height="155" rx="12" fill="#fff7ed" stroke="#fed7aa"/>
+    <text x="49" y="318" font-size="21" font-weight="700" fill="#047857">缩放 → 绕 Y 旋转 90° → 平移</text>
+    <text x="49" y="358" font-size="20">(1,0,0) → (2,0,0) → (0,0,-2)</text>
+    <text x="49" y="403" font-size="22" font-weight="700">加 (3,0,5) → (3,0,3)</text>
+    <text x="649" y="318" font-size="21" font-weight="700" fill="#b45309">缩放 → 平移 → 绕 Y 旋转 90°</text>
+    <text x="649" y="358" font-size="20">(1,0,0) → (2,0,0) → (5,0,5)</text>
+    <text x="649" y="403" font-size="22" font-weight="700">再旋转 → (5,0,-5)</text>
+    <text x="600" y="478" text-anchor="middle" font-size="22" font-weight="700">变换通常不可交换；列向量记法中，矩阵乘积从右向左作用</text>
+  </g>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="470" viewBox="0 0 1200 470" role="img" aria-labelledby="title desc">
+  <title id="title">三角形的边界插值与扫描线填充</title>
+  <desc id="desc">三角形顶点为零零、六二、二六。长边 P0 到 P2 与短边链 P0 到 P1 到 P2 提供左右交点。在 Y 为四时，X 区间为三分之四到四，覆盖整数像素二、三、四。</desc>
+  <defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#dbe3ee" stroke-width="1"/></pattern></defs>
+  <rect width="1200" height="470" fill="#f8fafc"/>
+  <g font-family="Microsoft YaHei, sans-serif" fill="#0f172a">
+    <text x="600" y="45" text-anchor="middle" font-size="25" font-weight="700">三条边 → 两条边界链 → 每一行的填充区间</text>
+    <rect x="24" y="70" width="530" height="350" rx="14" fill="white" stroke="#e2e8f0"/>
+    <rect x="578" y="70" width="598" height="350" rx="14" fill="white" stroke="#e2e8f0"/>
+    <g transform="translate(110,125)">
+      <rect width="240" height="240" fill="url(#grid)"/>
+      <path d="M0 -12V240H280" stroke="#94a3b8" stroke-width="2" fill="none"/>
+      <polygon points="0,240 240,160 80,0" fill="#ccfbf1"/>
+      <g stroke="#14b8a6" stroke-width="3" opacity="0.45">
+        <path d="M13.333 200H120"/><path d="M26.667 160H240"/><path d="M40 120H200"/>
+        <path d="M66.667 40H120"/>
+      </g>
+      <path d="M0 240L80 0" stroke="#0d9488" stroke-width="4" fill="none"/>
+      <path d="M0 240L240 160L80 0" stroke="#2563eb" stroke-width="4" fill="none"/>
+      <path d="M-22 80H330" stroke="#d97706" stroke-width="2" stroke-dasharray="6 4"/>
+      <g fill="#0f766e"><rect x="73" y="73" width="14" height="14"/><rect x="113" y="73" width="14" height="14"/><rect x="153" y="73" width="14" height="14"/></g>
+      <g stroke="#d97706" stroke-width="2" fill="#fff7ed"><circle cx="53.333" cy="80" r="5"/><circle cx="160" cy="80" r="5"/></g>
+      <g fill="#0f172a"><circle cx="0" cy="240" r="5"/><circle cx="240" cy="160" r="5"/><circle cx="80" cy="0" r="5"/></g>
+    </g>
+    <text x="72" y="392" font-size="18">P0(0,0)</text><text x="365" y="292" font-size="18">P1(6,2)</text><text x="207" y="119" font-size="18">P2(2,6)</text>
+    <text x="51" y="210" font-size="18" fill="#d97706">y=4</text>
+    <rect x="125" y="167" width="115" height="26" rx="4" fill="white" fill-opacity="0.94"/>
+    <rect x="278" y="209" width="84" height="26" rx="4" fill="white" fill-opacity="0.94"/>
+    <text x="132" y="187" font-size="17" fill="#0d9488">x左=1.33</text><text x="284" y="228" font-size="17" fill="#2563eb">x右=4</text>
+    <text x="610" y="112" font-size="20" font-weight="700" fill="#0d9488">长边链：P0 → P2，覆盖整个 Y 区间</text>
+    <text x="610" y="151" font-size="20" font-weight="700" fill="#2563eb">短边链：P0 → P1 → P2</text>
+    <text x="610" y="195" font-size="19" fill="#475569">两段短边在 P1 处重复，拼接前删去一项。</text>
+    <rect x="606" y="218" width="542" height="106" rx="8" fill="#fff7ed"/>
+    <text x="626" y="252" font-size="21" fill="#92400e">当前行：y=4，X 区间为 [4/3, 4]</text>
+    <text x="626" y="290" font-size="21" fill="#92400e">整数像素中心：ceil(4/3)..floor(4) = 2..4</text>
+    <text x="610" y="362" font-size="19" fill="#475569">绿色方块：本行应覆盖的 3 个像素中心。</text>
+    <text x="610" y="396" font-size="19" fill="#475569">橙色圆点：连续几何交点，不必落在整数位置。</text>
+    <text x="600" y="452" text-anchor="middle" font-size="21" font-weight="700">先按 Y 插值边界 X，再填充每行连续区间内的整数像素中心</text>
+  </g>
+</svg>

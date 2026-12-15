@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">法线、环境和两种阴影扩展</title>
+  <desc id="desc">四张卡片分别展示切空间法线通过 TBN 进入光照、反射方向查六面环境图、闭合阴影体深度失败模板计数以及光源深度图与接收点深度比较。</desc>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#64748b"/></marker></defs>
+  <rect width="1200" height="720" fill="#f8fafc"/>
+  <g font-family="Microsoft YaHei, sans-serif" fill="#0f172a">
+    <text x="600" y="43" text-anchor="middle" font-size="26" font-weight="700">四种扩展：分别增加局部细节、环境颜色和光源可见性</text>
+    <g fill="white" stroke="#e2e8f0"><rect x="25" y="75" width="560" height="270" rx="13"/><rect x="615" y="75" width="560" height="270" rx="13"/><rect x="25" y="370" width="560" height="270" rx="13"/><rect x="615" y="370" width="560" height="270" rx="13"/></g>
+    <text x="49" y="113" font-size="22" font-weight="700" fill="#0d9488">1. 法线贴图：修改光照输入</text>
+    <polygon points="66,245 244,245 208,195 102,195" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+    <path d="M155 225V145M155 225L235 225M155 225L111 267" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M155 225L197 156" stroke="#f59e0b" stroke-width="4" marker-end="url(#arrow)"/>
+    <text x="133" y="145" font-size="18">N</text><text x="240" y="229" font-size="18">T</text><text x="91" y="281" font-size="18">B</text>
+    <text x="287" y="171" font-size="19">UV → 局部法线 nt</text><text x="287" y="211" font-size="19">N′=normalize(TBN nt)</text><text x="287" y="251" font-size="19">再参与逐像素光照</text>
+    <text x="49" y="314" font-size="18" fill="#475569">改变明暗细节；几何位置、深度和轮廓仍然不变。</text>
+    <text x="639" y="113" font-size="22" font-weight="700" fill="#2563eb">2. 环境映射：沿反射方向查图</text>
+    <g stroke="white" stroke-width="2" font-size="16" text-anchor="middle"><rect x="698" y="137" width="44" height="44" fill="#93c5fd"/><rect x="654" y="181" width="44" height="44" fill="#a7f3d0"/><rect x="698" y="181" width="44" height="44" fill="#c4b5fd"/><rect x="742" y="181" width="44" height="44" fill="#fcd34d"/><rect x="786" y="181" width="44" height="44" fill="#fca5a5"/><rect x="698" y="225" width="44" height="44" fill="#67e8f9"/><text x="720" y="165">+Y</text><text x="676" y="209">-X</text><text x="720" y="209">+Z</text><text x="764" y="209">+X</text><text x="808" y="209">-Z</text><text x="720" y="253">-Y</text></g>
+    <text x="863" y="171" font-size="19">R=I-2(I·N)N</text><text x="863" y="211" font-size="19">主分量决定六面之一</text><text x="863" y="251" font-size="19">面内 UV 决定颜色</text>
+    <text x="639" y="314" font-size="18" fill="#475569">按方向查预先准备的环境；不自动追踪场景反射。</text>
+    <text x="49" y="408" font-size="22" font-weight="700" fill="#7c3aed">3. 模板阴影：闭合体＋z-fail 计数</text>
+    <polygon points="125,447 166,447 246,565 82,565" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+    <rect x="125" y="438" width="41" height="20" fill="#64748b"/>
+    <circle cx="145" cy="423" r="6" fill="#f59e0b"/>
+    <path d="M55 518H267" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <circle cx="156" cy="518" r="6" fill="#0f172a"/><text x="52" y="495" font-size="16">相机视线</text><text x="155" y="548" font-size="16">表面</text>
+    <text x="293" y="461" font-size="19">先保留真实场景深度</text><text x="293" y="501" font-size="19">统计表面后及同深度端盖</text><text x="293" y="541" font-size="19">模板非零 → 在阴影中</text>
+    <text x="49" y="609" font-size="18" fill="#475569">轮廓边挤出，包含前后端盖；不能改写场景深度。</text>
+    <text x="639" y="408" font-size="22" font-weight="700" fill="#b45309">4. 阴影贴图：比较光源看到的深度</text>
+    <rect x="654" y="440" width="160" height="118" rx="5" fill="#e2e8f0"/>
+    <rect x="670" y="453" width="48" height="81" fill="#64748b"/><rect x="718" y="453" width="40" height="81" fill="#94a3b8"/><rect x="758" y="453" width="40" height="81" fill="#cbd5e1"/>
+    <text x="734" y="582" text-anchor="middle" font-size="17">光源视角深度图</text>
+    <text x="847" y="460" font-size="19">把接收点转到光源空间</text><text x="847" y="500" font-size="19">z接收-bias &gt; z图 → 阴影</text><text x="847" y="540" font-size="19">PCF：平均多次比较结果</text>
+    <text x="639" y="609" font-size="18" fill="#475569">方向光用正交投影；贴图分辨率、偏移影响边界。</text>
+    <text x="600" y="686" text-anchor="middle" font-size="22" font-weight="700">阴影只抑制被遮挡的直接光：最终颜色 = 环境项 + 可见性 × 直接光项</text>
+  </g>
+</svg>

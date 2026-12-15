@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="290" viewBox="0 0 880 290">
+  <title>两次源颜色混合后各层的实际贡献</title>
+  <rect width="880" height="290" rx="16" fill="#f2f6fb"/>
+  <g font-family="Microsoft YaHei UI, sans-serif" fill="#142945">
+    <text x="26" y="39" font-size="20" font-weight="bold">两个圆片都取 α = 0.5，关闭深度写入</text>
+    <g font-size="16">
+      <text x="28" y="85">先画远处青片，再画近处橙片</text>
+      <text x="28" y="180">先画近处橙片，再画远处青片</text>
+      <text x="28" y="116" fill="#526883">最后叠加的橙色权重更高</text>
+      <text x="28" y="211" fill="#526883">交叠区域的颜色随之改变</text>
+    </g>
+    <g fill="#1b3050">
+      <rect x="290" y="61" width="136" height="62"/>
+      <rect x="290" y="156" width="136" height="62"/>
+    </g>
+    <g fill="#33c5c4">
+      <rect x="426" y="61" width="136" height="62"/>
+      <rect x="562" y="156" width="272" height="62"/>
+    </g>
+    <g fill="#ff9965">
+      <rect x="562" y="61" width="272" height="62"/>
+      <rect x="426" y="156" width="136" height="62"/>
+    </g>
+    <g font-size="17" text-anchor="middle">
+      <text x="358" y="99" fill="white">背景 25%</text>
+      <text x="358" y="194" fill="white">背景 25%</text>
+      <text x="494" y="99">青片 25%</text>
+      <text x="698" y="99">橙片 50%</text>
+      <text x="494" y="194">橙片 25%</text>
+      <text x="698" y="194">青片 50%</text>
+    </g>
+    <text x="28" y="265" font-size="17" fill="#324969">交叠区颜色  =  (1 − α)² × 背景  +  α (1 − α) × 先画的颜色  +  α × 后画的颜色</text>
+  </g>
+</svg>

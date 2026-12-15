@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="550" viewBox="0 0 1200 550" role="img" aria-labelledby="title desc">
+  <title id="title">透视校正与纹理过滤解决不同的问题</title>
+  <desc id="desc">上方手算屏幕中点的透视校正 UV，结果为零点二而非零点五。下方四张卡片比较最近邻、双线性、Mipmap 和三线性各自的采样范围。</desc>
+  <rect width="1200" height="550" fill="#f8fafc"/>
+  <g font-family="Microsoft YaHei, sans-serif" fill="#0f172a">
+    <text x="600" y="43" text-anchor="middle" font-size="26" font-weight="700">先确定正确的 UV，再决定怎样从纹理取色</text>
+    <rect x="25" y="75" width="1150" height="180" rx="12" fill="white" stroke="#e2e8f0"/>
+    <text x="49" y="114" font-size="21" font-weight="700" fill="#0d9488">屏幕中点不等于三维边的中点</text>
+    <path d="M80 172H510" stroke="#94a3b8" stroke-width="4"/>
+    <g stroke="white" stroke-width="3"><circle cx="80" cy="172" r="8" fill="#2563eb"/><circle cx="295" cy="172" r="9" fill="#f59e0b"/><circle cx="510" cy="172" r="8" fill="#0d9488"/></g>
+    <text x="55" y="214" font-size="18">u=0,z=2</text><text x="229" y="214" font-size="18">屏幕权重各 1/2</text><text x="462" y="214" font-size="18">u=1,z=8</text>
+    <text x="620" y="123" font-size="20" fill="#475569">直接插值：u=0.5</text>
+    <text x="620" y="163" font-size="20">q=0.5/2+0.5/8=0.3125</text>
+    <text x="620" y="205" font-size="22" font-weight="700" fill="#1d4ed8">正确：u=(0.5×0/2+0.5×1/8)/q=0.2</text>
+    <g fill="white" stroke="#e2e8f0"><rect x="25" y="280" width="270" height="185" rx="12"/><rect x="318" y="280" width="270" height="185" rx="12"/><rect x="611" y="280" width="270" height="185" rx="12"/><rect x="904" y="280" width="270" height="185" rx="12"/></g>
+    <g text-anchor="middle" font-size="22" font-weight="700"><text x="160" y="320">最近邻</text><text x="453" y="320">双线性</text><text x="746" y="320">Mipmap</text><text x="1039" y="320">三线性</text></g>
+    <rect x="137" y="340" width="46" height="46" fill="#2563eb"/>
+    <g fill="#60a5fa" stroke="white" stroke-width="2"><rect x="424" y="334" width="29" height="29"/><rect x="453" y="334" width="29" height="29"/><rect x="424" y="363" width="29" height="29"/><rect x="453" y="363" width="29" height="29"/></g>
+    <g fill="#99f6e4" stroke="#0d9488"><rect x="686" y="336" width="56" height="56"/><rect x="752" y="350" width="28" height="28"/><rect x="791" y="357" width="14" height="14"/></g>
+    <g fill="#c4b5fd" stroke="#7c3aed"><rect x="983" y="337" width="52" height="52"/><rect x="1062" y="350" width="26" height="26"/></g><path d="M1040 364H1057" stroke="#7c3aed" stroke-width="3"/>
+    <g text-anchor="middle" font-size="18" fill="#475569"><text x="160" y="423">一个纹素</text><text x="160" y="450">放大时块状明显</text><text x="453" y="423">同一级四纹素插值</text><text x="453" y="450">平滑放大，仍可能缩小混叠</text><text x="746" y="423">预过滤后按足迹选层</text><text x="746" y="450">缩小更稳定</text><text x="1039" y="423">相邻两级结果插值</text><text x="1039" y="450">减少等级切换突变</text></g>
+    <text x="600" y="514" text-anchor="middle" font-size="22" font-weight="700">透视校正解决变形；过滤处理采样；Mip 总面积约为原图的 4/3</text>
+  </g>
+</svg>

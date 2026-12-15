@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="290" viewBox="0 0 900 290">
+ <title>几何着色器将一个三角形替换为三个侧面或一条法线</title>
+ <rect width="900" height="290" rx="14" fill="#101c30"/>
+ <g font-family="Microsoft YaHei UI,sans-serif" font-size="17" text-anchor="middle" fill="#e5efff">
+  <text x="150" y="39" font-size="20" font-weight="bold">输入三角形</text>
+  <text x="450" y="39" font-size="20" font-weight="bold">添加图元</text>
+  <text x="750" y="39" font-size="20" font-weight="bold">改成线段</text>
+  <g fill="#20567b" stroke="#5ae1de" stroke-width="2.3">
+   <path d="M47 186L179 102L253 201Z"/>
+   <path d="M647 186L779 102L853 201Z" stroke-dasharray="6 5" fill="none"/>
+  </g>
+  <circle cx="160" cy="163" r="6" fill="white"/>
+  <text x="160" y="150">G</text>
+  <text x="40" y="178">A</text><text x="179" y="88">B</text><text x="264" y="201">C</text>
+  <g stroke="#ffe8ae" stroke-width="2">
+   <path d="M347 186L479 102L460 73Z" fill="#f5ac39"/>
+   <path d="M479 102L553 201L460 73Z" fill="#cb583f"/>
+   <path d="M553 201L347 186L460 73Z" fill="#f58348"/>
+  </g>
+  <path d="M460 73V163" stroke="#82472a" stroke-width="2" stroke-dasharray="4 4"/>
+  <circle cx="460" cy="163" r="4" fill="#82472a"/><circle cx="460" cy="73" r="6" fill="white"/>
+  <path d="M760 163V73" stroke="#ffbb55" stroke-width="4"/>
+  <circle cx="760" cy="163" r="6" fill="white"/><circle cx="760" cy="73" r="6" fill="#ffbb55"/>
+  <text x="794" y="69" fill="#ffbb55">G + hN</text>
+  <text x="150" y="244">G = (A + B + C) / 3</text>
+  <text x="450" y="244">发射 9 个顶点 · 3 个三角形</text>
+  <text x="750" y="244">发射 2 个顶点 · 1 条线</text>
+ </g>
+</svg>

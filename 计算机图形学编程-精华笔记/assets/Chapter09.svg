@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="302" viewBox="0 0 900 302">
+  <title>六面中心的相邻关系以及观察方向的反射</title>
+  <rect width="900" height="302" rx="16" fill="#f1f6fb"/>
+  <path d="M432 16V286" stroke="#bdccdd"/>
+  <g font-family="Microsoft YaHei UI, sans-serif" font-size="16" fill="#263d5a">
+    <g font-size="19" font-weight="bold">
+      <text x="24" y="35">从盒内正视 −Z，抬头是 +Y</text>
+      <text x="458" y="35">同一张贴图，换一个查询方向</text>
+    </g>
+    <rect x="64" y="118" width="68" height="68" rx="4" fill="#a53c57"/>
+    <rect x="136" y="118" width="68" height="68" rx="4" fill="#385cb0"/>
+    <rect x="208" y="118" width="68" height="68" rx="4" fill="#de6953"/>
+    <rect x="280" y="118" width="68" height="68" rx="4" fill="#758bec"/>
+    <rect x="136" y="46" width="68" height="68" rx="4" fill="#3ba887"/>
+    <rect x="136" y="190" width="68" height="68" rx="4" fill="#147678"/>
+    <g text-anchor="middle" fill="white" font-size="22" font-weight="bold">
+      <text x="98" y="160">−X</text><text x="170" y="160">−Z</text>
+      <text x="242" y="160">+X</text><text x="314" y="160">+Z</text>
+      <text x="170" y="88">+Y</text><text x="170" y="232">−Y</text>
+    </g>
+    <text x="235" y="226">水平右转 90°</text>
+    <text x="235" y="251">从 −Z 到 +X</text>
+    <path d="M494 212H845" stroke="#627e97" stroke-width="4"/>
+    <path d="M667 212V74" stroke="#18847e" stroke-width="3"/>
+    <path d="M667 61L660 78H674Z" fill="#18847e"/>
+    <text x="682" y="81">法线 N</text>
+    <path d="M527 85L667 212" stroke="#3968cf" stroke-width="4"/>
+    <path d="M594 146L575 141L585 129Z" fill="#3968cf"/>
+    <text x="477" y="73">眼睛</text><text x="529" y="173">入射 I</text>
+    <path d="M667 212L807 85" stroke="#d37036" stroke-width="4"/>
+    <path d="M812 80L802 100L791 88Z" fill="#d37036"/>
+    <text x="765" y="66">查环境色</text><text x="762" y="173">反射 R</text>
+    <circle cx="667" cy="212" r="6" fill="#3f536d"/>
+    <text x="535" y="258" font-size="19">R = I − 2 (I · N) N</text>
+    <text x="57" y="286">六个面中心的相邻关系示意</text>
+  </g>
+</svg>

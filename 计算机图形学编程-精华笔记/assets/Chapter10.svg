@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="280" viewBox="0 0 900 280">
+  <title>保持位置并扰动法线，与沿法线真实位移的区别</title>
+  <rect width="900" height="280" rx="16" fill="#f1f6fc"/>
+  <path d="M450 22V254" stroke="#c9d7eb"/>
+  <g font-family="Microsoft YaHei UI, sans-serif" fill="#203853" font-size="16">
+    <g font-size="19" font-weight="bold">
+      <text x="26" y="38">法线贴图　改变片段着色方向</text>
+      <text x="475" y="38">高度贴图　移动顶点</text>
+    </g>
+    <path d="M40 174H400M500 174H860" stroke="#97adc8" stroke-width="2" stroke-dasharray="7 6"/>
+    <path d="M40 174H400" stroke="#3564af" stroke-width="4"/>
+    <path d="M88 174L42 95M154 174L126 85M220 174V73M286 174L314 85M352 174L398 95" stroke="#128581" stroke-width="3"/>
+    <path d="M42 95L44 114L57 107Z M126 85L125 103L138 99Z M220 73L213 91H227Z M314 85L302 99L315 103Z M398 95L383 107L396 114Z" fill="#128581"/>
+    <g fill="#3564af">
+      <circle cx="40" cy="174" r="6"/><circle cx="400" cy="174" r="6"/>
+    </g>
+    <path d="M500 174L560 134L620 99L680 77L740 99L800 134L860 174" stroke="#d66c28" stroke-width="4" fill="none"/>
+    <g stroke="#d66c28" stroke-width="2" stroke-dasharray="4 4">
+      <path d="M560 174V134M620 174V99M680 174V77M740 174V99M800 174V134"/>
+    </g>
+    <g fill="#d66c28">
+      <circle cx="500" cy="174" r="6"/><circle cx="560" cy="134" r="6"/><circle cx="620" cy="99" r="6"/>
+      <circle cx="680" cy="77" r="6"/><circle cx="740" cy="99" r="6"/><circle cx="800" cy="134" r="6"/>
+      <circle cx="860" cy="174" r="6"/>
+    </g>
+    <text x="55" y="220">侧面仍是一条直线，光斑会随法线改变。</text>
+    <text x="513" y="220">顶点沿原法线方向移动，改变表面轮廓。</text>
+    <text x="55" y="252">N = normalize(TBN × (2 RGB − 1))</text>
+    <text x="513" y="252">P′ = P + (h − 0.5) × 幅度 × N</text>
+  </g>
+</svg>

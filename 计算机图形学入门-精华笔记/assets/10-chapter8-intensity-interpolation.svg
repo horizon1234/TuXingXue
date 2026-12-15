@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="470" viewBox="0 0 1200 470" role="img" aria-labelledby="title desc">
+  <title id="title">三角形强度的两阶段插值</title>
+  <desc id="desc">三个顶点的强度依次为零、一、零点五。在 Y 为四的一行，沿边得到左右强度零点二五与零点七五，再沿行在 X 为二处得到强度零点五。</desc>
+  <defs>
+    <linearGradient id="intensity" gradientUnits="userSpaceOnUse" x1="100" y1="365" x2="292" y2="269"><stop offset="0" stop-color="#000000"/><stop offset="1" stop-color="#16b49b"/></linearGradient>
+  </defs>
+  <rect width="1200" height="470" fill="#f8fafc"/>
+  <g font-family="Microsoft YaHei, sans-serif" fill="#0f172a">
+    <text x="600" y="45" text-anchor="middle" font-size="25" font-weight="700">顶点强度 → 边界强度 → 行内强度 → 像素颜色</text>
+    <rect x="24" y="70" width="530" height="350" rx="14" fill="white" stroke="#e2e8f0"/>
+    <rect x="578" y="70" width="598" height="350" rx="14" fill="white" stroke="#e2e8f0"/>
+    <polygon points="100,365 340,365 100,125" fill="url(#intensity)" stroke="#64748b" stroke-width="2"/>
+    <path d="M75 245H370" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 4"/>
+    <g stroke="#f8fafc" stroke-width="2" fill="#0f766e"><circle cx="100" cy="245" r="5"/><circle cx="130" cy="245" r="5"/><circle cx="190" cy="245" r="5"/><circle cx="220" cy="245" r="5"/></g>
+    <circle cx="160" cy="245" r="8" fill="#0b5a4e" stroke="white" stroke-width="3"/>
+    <g stroke="#64748b" stroke-width="2" fill="white"><circle cx="100" cy="365" r="5"/><circle cx="340" cy="365" r="5"/><circle cx="100" cy="125" r="5"/></g>
+    <text x="59" y="398" font-size="18">P0(0,0), h=0</text><text x="282" y="398" font-size="18">P1(8,0), h=1</text>
+    <text x="115" y="115" font-size="18">P2(0,8), h=0.5</text>
+    <text x="44" y="218" font-size="18" fill="#92400e">y=4</text>
+    <rect x="34" y="254" width="103" height="26" rx="4" fill="white" fill-opacity="0.94"/>
+    <text x="44" y="273" font-size="17" fill="#64748b">h左=0.25</text><text x="235" y="239" font-size="17" fill="#64748b">h右=0.75</text>
+    <path d="M160 254V287H378" stroke="#94a3b8" stroke-width="1.5" fill="none"/>
+    <text x="372" y="313" font-size="18" fill="#0f172a">像素 (2,4)</text>
+    <text x="372" y="344" font-size="20" font-weight="700" fill="#0d9488">h=0.5</text>
+    <text x="610" y="112" font-size="21" font-weight="700" fill="#0d9488">第一阶段：沿边，以 Y 为自变量</text>
+    <text x="610" y="151" font-size="20" fill="#475569">求出 (x左,h左) 和 (x右,h右)。</text>
+    <text x="610" y="199" font-size="21" font-weight="700" fill="#2563eb">第二阶段：沿行，以 X 为自变量</text>
+    <text x="610" y="238" font-size="20" fill="#475569">h = h左 + t(h右 - h左)</text>
+    <text x="610" y="274" font-size="20" fill="#475569">t = (x - x左) / (x右 - x左)</text>
+    <rect x="606" y="298" width="542" height="93" rx="8" fill="#eff6ff"/>
+    <text x="626" y="334" font-size="21" font-weight="700" fill="#1d4ed8">最终颜色 = 基色 × h</text>
+    <text x="626" y="371" font-size="19" fill="#475569">h=1 是原始基色，不是白色；本章没有光照计算。</text>
+    <text x="600" y="452" text-anchor="middle" font-size="21" font-weight="700">位置与强度必须一起排序、去重和交换；属性始终跟随所属的几何位置</text>
+  </g>
+</svg>

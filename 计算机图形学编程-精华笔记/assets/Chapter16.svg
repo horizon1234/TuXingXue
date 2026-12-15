@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="285" viewBox="0 0 900 285">
+  <title>工作组切分像素与玻璃球的两次折射</title>
+  <rect width="900" height="285" rx="16" fill="#edf4ff"/>
+  <g font-family="Microsoft YaHei UI" fill="#1b355d" font-size="16">
+    <text x="34" y="36" font-size="19" font-weight="bold">工作组的边界</text>
+    <rect x="34" y="59" width="336" height="150" rx="3" fill="#c7dcf9"/>
+    <rect x="34" y="59" width="252" height="120" fill="#56cbbb"/>
+    <path d="M118 59V209 M202 59V209 M286 59V209 M34 134H370" stroke="#fff" stroke-width="3"/>
+    <path d="M34 59H286V179H34Z" stroke="#176c78" stroke-width="2" fill="none"/>
+    <text x="46" y="104">(0, 0)</text><text x="137" y="104">(1, 0)</text><text x="219" y="104">(2, 0)</text>
+    <text x="306" y="106">越界</text>
+    <text x="46" y="163">(0, 1)</text><text x="137" y="163">(1, 1)</text><text x="219" y="163">(2, 1)</text>
+    <text x="34" y="245">青色为有效像素，浅蓝区域不写入</text>
+    <path d="M410 23V263" stroke="#b3cce6"/>
+    <text x="447" y="36" font-size="19" font-weight="bold">透射路径需要跨过两次界面</text>
+    <circle cx="651" cy="141" r="86" fill="#b5e3fb" stroke="#3688cf" stroke-width="2"/>
+    <path d="M456 105L573 105L736 129L855 165" stroke="#db5d24" fill="none" stroke-width="3"/>
+    <path d="M541 105l-11 -6v12Z M666 119l-10 -8l-2 12Z M818 154l-9 -9l-4 11Z" fill="#db5d24"/>
+    <g fill="#173d7f"><circle cx="573" cy="105" r="5"/><circle cx="736" cy="129" r="5"/></g>
+    <text x="448" y="90">相机</text><text x="524" y="137">入射</text><text x="745" y="94">出射</text>
+    <text x="612" y="157">n = 1.5</text><text x="789" y="194">背景</text>
+    <text x="448" y="254">空气 → 玻璃 → 空气</text>
+  </g>
+</svg>

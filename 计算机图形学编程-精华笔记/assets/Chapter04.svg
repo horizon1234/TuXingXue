@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 348" width="840" height="348" role="img" aria-labelledby="title desc">
+  <title id="title">一次绘制，三种数据来源</title>
+  <desc id="desc">顶点缓冲由 VAO 解释，uniform 在整个绘制内共享，实例号定位不同副本。三者在顶点着色器合流，随后颜色在三角形内插值。</desc>
+  <rect width="840" height="348" rx="18" fill="#f2f7fb"/>
+  <g font-family="Microsoft YaHei, sans-serif" fill="#163b51" font-size="15">
+    <text x="28" y="36" font-size="21" font-weight="bold">数据多久变化一次？</text>
+    <g fill="#e0edf7" stroke="#bed2de">
+      <rect x="26" y="59" width="245" height="73" rx="8"/>
+      <rect x="26" y="148" width="245" height="73" rx="8"/>
+      <rect x="26" y="237" width="245" height="73" rx="8"/>
+    </g>
+    <g font-size="17" font-weight="bold">
+      <text x="41" y="86">逐顶点 · VBO + VAO</text>
+      <text x="41" y="175">逐次绘制 · uniform</text>
+      <text x="41" y="264">逐实例 · gl_InstanceID</text>
+    </g>
+    <text x="41" y="113">位置、颜色与属性读取方式</text>
+    <text x="41" y="202">同一次提交共享投影、时间</text>
+    <text x="41" y="291">0, 1, 2, … 定位各个副本</text>
+    <g stroke="#367686" stroke-width="2.2" fill="none">
+      <path d="M272 95H303V140H335"/>
+      <path d="M272 184H335"/>
+      <path d="M272 273H303V228H335"/>
+      <path d="M522 184H575"/>
+    </g>
+    <path d="M337 140L325 134V146Z M337 184L325 178V190Z M337 228L325 222V234Z M577 184L565 178V190Z"
+          fill="#367686"/>
+    <rect x="337" y="114" width="184" height="140" rx="10" fill="#207581"/>
+    <g fill="white" text-anchor="middle">
+      <text x="429" y="151" font-size="18" font-weight="bold">顶点着色器</text>
+      <text x="429" y="189">计算 gl_Position</text>
+      <text x="429" y="218">输出 vertexColor</text>
+    </g>
+    <rect x="577" y="92" width="235" height="184" rx="10" fill="#ffedd9" stroke="#f7c792"/>
+    <g text-anchor="middle">
+      <text x="695" y="124" font-size="17" font-weight="bold">组装、光栅化、着色</text>
+      <path d="M659 215L695 149L731 215Z" stroke="#9a7755" stroke-width="1.7" fill="none"/>
+      <circle cx="659" cy="215" r="5" fill="#ef7241"/>
+      <circle cx="695" cy="149" r="5" fill="#228868"/>
+      <circle cx="731" cy="215" r="5" fill="#4369ab"/>
+      <circle cx="695" cy="193" r="5" fill="#7b8171"/>
+      <text x="695" y="250">内部片段读取插值后的颜色</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="292" viewBox="0 0 900 292">
+  <title>从灯看最近点，从眼睛看遮挡，最后平均邻域比较值</title>
+  <rect width="900" height="292" rx="16" fill="#f0f5fc"/>
+  <path d="M464 20V270" stroke="#c3d1df"/>
+  <g font-family="Microsoft YaHei UI, sans-serif" fill="#213858" font-size="16">
+    <g font-size="19" font-weight="bold">
+      <text x="28" y="38">同一条光线上，谁更靠近灯？</text>
+      <text x="492" y="38">PCF　先比较每格，再求平均</text>
+    </g>
+    <path d="M45 220H417" stroke="#587192" stroke-width="4"/>
+    <path d="M77 79L267 219" stroke="#e49439" stroke-width="4"/>
+    <path d="M169 147L267 219" stroke="#587192" stroke-width="5" stroke-dasharray="7 6"/>
+    <circle cx="77" cy="79" r="13" fill="#ffb143"/>
+    <text x="32" y="84">灯</text>
+    <rect x="134" y="147" width="68" height="27" rx="3" fill="#1b9395"/>
+    <circle cx="169" cy="147" r="6" fill="#0c526d"/>
+    <text x="174" y="126">最近点 A　0.32</text>
+    <path d="M393 87L267 219" stroke="#3c66d0" stroke-width="2"/>
+    <text x="365" y="73">相机</text>
+    <circle cx="267" cy="219" r="6" fill="#3c66d0"/>
+    <text x="124" y="252">地面 B　0.51 ＞ 0.32，被遮挡</text>
+    <rect x="494" y="66" width="162" height="162" fill="#29696e"/>
+    <path d="M494 66H656V120H602V174H548V228H494Z" fill="#ffc665"/>
+    <path d="M548 66V228M602 66V228M494 120H656M494 174H656" stroke="#f0f5fc" stroke-width="3"/>
+    <g text-anchor="middle" font-size="20" font-weight="bold">
+      <text x="521" y="101">1</text><text x="575" y="101">1</text><text x="629" y="101">1</text>
+      <text x="521" y="155">1</text><text x="575" y="155">1</text><text x="629" y="155" fill="white">0</text>
+      <text x="521" y="209">1</text><text x="575" y="209" fill="white">0</text><text x="629" y="209" fill="white">0</text>
+    </g>
+    <text x="680" y="101">1　可见，6 个</text><text x="680" y="138">0　遮挡，3 个</text>
+    <text x="680" y="188" font-size="20" fill="#176d7e" font-weight="bold">可见度 = 6 / 9</text>
+    <text x="494" y="258">直接光保留三分之二，环境光仍保留。</text>
+  </g>
+</svg>

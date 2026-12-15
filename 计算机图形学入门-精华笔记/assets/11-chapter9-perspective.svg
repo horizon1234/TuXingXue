@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500" role="img" aria-labelledby="title desc">
+  <title id="title">透视投影：相似三角形与像素坐标</title>
+  <desc id="desc">相机在原点，场景点的观察射线与 z 等于 d 的投影平面相交，得到 x 撇等于 d 乘 x 除以 z。右侧展示由视口单位转换到画布像素的数值例子。</desc>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#64748b"/></marker></defs>
+  <rect width="1200" height="500" fill="#f8fafc"/>
+  <g font-family="Microsoft YaHei, sans-serif" fill="#0f172a">
+    <text x="600" y="43" text-anchor="middle" font-size="26" font-weight="700">从三维点出发，沿观察射线找到它在视口上的位置</text>
+    <rect x="24" y="70" width="575" height="355" rx="14" fill="white" stroke="#e2e8f0"/>
+    <rect x="623" y="70" width="553" height="355" rx="14" fill="white" stroke="#e2e8f0"/>
+    <text x="50" y="109" font-size="21" font-weight="700" fill="#0d9488">俯视：水平方向的相似三角形</text>
+    <path d="M90 355H550M90 355V145" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)" fill="none"/>
+    <text x="550" y="384" font-size="19">+Z</text><text x="64" y="146" font-size="19">+X</text>
+    <rect x="225" y="145" width="5" height="235" fill="#bfdbfe"/>
+    <polygon points="90,355 480,175 480,355" fill="#ccfbf1" fill-opacity="0.65"/>
+    <polygon points="90,355 227,292 227,355" fill="#93c5fd" fill-opacity="0.65"/>
+    <path d="M90 355L480 175M480 175V355" stroke="#0d9488" stroke-width="3" fill="none"/>
+    <path d="M227 292V355" stroke="#2563eb" stroke-width="3"/>
+    <circle cx="90" cy="355" r="6" fill="#0f172a"/><circle cx="227" cy="292" r="6" fill="#2563eb"/><circle cx="480" cy="175" r="6" fill="#0d9488"/>
+    <text x="56" y="405" font-size="18">相机 O</text><text x="184" y="163" font-size="18" fill="#2563eb">z=d</text>
+    <text x="242" y="287" font-size="18" fill="#1d4ed8">P′=(dx/z,d)</text>
+    <text x="435" y="152" font-size="19" fill="#0f766e">P=(x,z)</text>
+    <text x="154" y="378" font-size="18">d</text><text x="350" y="378" font-size="18">z</text>
+    <text x="653" y="112" font-size="21" font-weight="700" fill="#2563eb">三维点 → 视口 → 图像</text>
+    <text x="653" y="157" font-size="21">P=(2,1,5)，d=1</text>
+    <text x="653" y="197" font-size="21">P′=(0.4,0.2,1)</text>
+    <text x="653" y="240" font-size="19" fill="#475569">视口 2×2，画布 800×600</text>
+    <text x="653" y="279" font-size="21">中心坐标：(160,60)</text>
+    <rect x="648" y="305" width="503" height="85" rx="9" fill="#eff6ff"/>
+    <text x="668" y="340" font-size="22" font-weight="700" fill="#1d4ed8">图像坐标：(560,240)</text>
+    <text x="668" y="374" font-size="18" fill="#475569">X 加半宽；Y 从半高向下翻转。</text>
+    <text x="600" y="468" text-anchor="middle" font-size="22" font-weight="700">x′=dx/z，y′=dy/z；深度翻倍，相对画面中心的偏移减半</text>
+  </g>
+</svg>
